@@ -1,5 +1,6 @@
 import glob
 import json
+import os
 import sqlite3
 
 DB_PATH = "db/spotify-info.db"
@@ -109,6 +110,7 @@ def main(db_path=None, data_glob=None):
     rows = load_files(data_glob)
     print(f"Rows to insert: {len(rows)}")
 
+    os.makedirs(os.path.dirname(db_path), exist_ok=True)
     con = sqlite3.connect(db_path)
     con.execute(CREATE_PLAYS)
     con.execute(CREATE_DEDUP_INDEX)
