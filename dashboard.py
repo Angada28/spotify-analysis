@@ -7,7 +7,8 @@ import plotly.express as px
 import plotly.graph_objects as go
 import streamlit as st
 
-REAL_DB_PATH = "db/spotify-info.db"
+REAL_DB_PATH   = "db/spotify-info.db"
+SAMPLE_DB_PATH = "db/spotify-sample.db"
 
 st.set_page_config(page_title="Spotify Listening History", layout="wide")
 st.title("Spotify Listening History")
@@ -48,10 +49,11 @@ def load_queries(path):
 
 # --- Sidebar ---
 st.sidebar.header("Filters")
-db_path = REAL_DB_PATH
+db_path = SAMPLE_DB_PATH if os.environ.get("SPOTIFY_DATA_SOURCE") == "sample" else REAL_DB_PATH
 
 if not os.path.exists(db_path):
-    st.warning(f"`{db_path}` not found. Run `python main.py ingest` to load real data.")
+    hint = "python main.py ingest --sample" if db_path == SAMPLE_DB_PATH else "python main.py ingest"
+    st.warning(f"`{db_path}` not found. Run `{hint}` first.")
     st.stop()
 
 year_range = st.sidebar.slider("Year range", 2020, 2026, (2020, 2026))
