@@ -3,9 +3,6 @@ data/my_spotify_data/
 data/raw/
 db/*.db
 
-# Generated outputs — reproducible, no need to track
-output/
-
 # Python
 __pycache__/
 *.pyc
