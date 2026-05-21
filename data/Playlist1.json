@@ -1,0 +1,196 @@
+{
+  "playlists": [
+    {
+      "name": "Rap Rotation",
+      "lastModifiedDate": "2024-03-01",
+      "items": [
+        {
+          "track": {
+            "trackName": "God's Plan",
+            "artistName": "Drake",
+            "albumName": "Scorpion",
+            "trackUri": "spotify:track:000114e9b03ff383a44925"
+          },
+          "addedDate": "2024-01-15"
+        },
+        {
+          "track": {
+            "trackName": "HUMBLE.",
+            "artistName": "Kendrick Lamar",
+            "albumName": "DAMN.",
+            "trackUri": "spotify:track:000076c812768e2b018a43"
+          },
+          "addedDate": "2024-01-15"
+        },
+        {
+          "track": {
+            "trackName": "Blinding Lights",
+            "artistName": "The Weeknd",
+            "albumName": "After Hours",
+            "trackUri": "spotify:track:000056890be294f814fb71"
+          },
+          "addedDate": "2024-01-15"
+        },
+        {
+          "track": {
+            "trackName": "EARFQUAKE",
+            "artistName": "Tyler, the Creator",
+            "albumName": "IGOR",
+            "trackUri": "spotify:track:0001f01e76128a95598240"
+          },
+          "addedDate": "2024-01-15"
+        },
+        {
+          "track": {
+            "trackName": "Nikes",
+            "artistName": "Frank Ocean",
+            "albumName": "Blonde",
+            "trackUri": "spotify:track:000094bf64010faa33dab6"
+          },
+          "addedDate": "2024-01-15"
+        },
+        {
+          "track": {
+            "trackName": "Kill Bill",
+            "artistName": "SZA",
+            "albumName": "SOS",
+            "trackUri": "spotify:track:00019d05e1caac4663bd9e"
+          },
+          "addedDate": "2024-01-15"
+        },
+        {
+          "track": {
+            "trackName": "family ties",
+            "artistName": "Baby Keem",
+            "albumName": "The Melodic Blue",
+            "trackUri": "spotify:track:0001529a99877ee3ae1961"
+          },
+          "addedDate": "2024-01-15"
+        }
+      ],
+      "numberOfFollowers": 0
+    },
+    {
+      "name": "Chill Vibes",
+      "lastModifiedDate": "2024-03-01",
+      "items": [
+        {
+          "track": {
+            "trackName": "Pink + White",
+            "artistName": "Frank Ocean",
+            "albumName": "Blonde",
+            "trackUri": "spotify:track:0001c7bf1c4a17afe53eb7"
+          },
+          "addedDate": "2024-01-15"
+        },
+        {
+          "track": {
+            "trackName": "Solo",
+            "artistName": "Frank Ocean",
+            "albumName": "Blonde",
+            "trackUri": "spotify:track:000130bd7d80efae8c1804"
+          },
+          "addedDate": "2024-01-15"
+        },
+        {
+          "track": {
+            "trackName": "Self Control",
+            "artistName": "Frank Ocean",
+            "albumName": "Blonde",
+            "trackUri": "spotify:track:0001e2baa061c5eefdd35c"
+          },
+          "addedDate": "2024-01-15"
+        },
+        {
+          "track": {
+            "trackName": "Love Yourz",
+            "artistName": "J. Cole",
+            "albumName": "2014 Forest Hills Drive",
+            "trackUri": "spotify:track:0001a3bfc4639274504f8a"
+          },
+          "addedDate": "2024-01-15"
+        },
+        {
+          "track": {
+            "trackName": "Apparently",
+            "artistName": "J. Cole",
+            "albumName": "2014 Forest Hills Drive",
+            "trackUri": "spotify:track:000184000b8e18b03eaf98"
+          },
+          "addedDate": "2024-01-15"
+        },
+        {
+          "track": {
+            "trackName": "Save Your Tears",
+            "artistName": "The Weeknd",
+            "albumName": "After Hours",
+            "trackUri": "spotify:track:0001b7f6af97dffe645171"
+          },
+          "addedDate": "2024-01-15"
+        }
+      ],
+      "numberOfFollowers": 0
+    },
+    {
+      "name": "Hype Hits",
+      "lastModifiedDate": "2024-03-01",
+      "items": [
+        {
+          "track": {
+            "trackName": "SICKO MODE",
+            "artistName": "Travis Scott",
+            "albumName": "ASTROWORLD",
+            "trackUri": "spotify:track:0001882d008d4413bc586a"
+          },
+          "addedDate": "2024-01-15"
+        },
+        {
+          "track": {
+            "trackName": "DNA.",
+            "artistName": "Kendrick Lamar",
+            "albumName": "DAMN.",
+            "trackUri": "spotify:track:00009253d2c298c46943b1"
+          },
+          "addedDate": "2024-01-15"
+        },
+        {
+          "track": {
+            "trackName": "LUMBERJACK",
+            "artistName": "Tyler, the Creator",
+            "albumName": "Call Me If You Get Lost",
+            "trackUri": "spotify:track:000199cf2877a4bb4c41f8"
+          },
+          "addedDate": "2024-01-15"
+        },
+        {
+          "track": {
+            "trackName": "Rockstar Made",
+            "artistName": "Playboi Carti",
+            "albumName": "Whole Lotta Red",
+            "trackUri": "spotify:track:000152372697ba0cb06355"
+          },
+          "addedDate": "2024-01-15"
+        },
+        {
+          "track": {
+            "trackName": "Superhero",
+            "artistName": "Metro Boomin",
+            "albumName": "Heroes & Villains",
+            "trackUri": "spotify:track:0000d702b818e2511dda84"
+          },
+          "addedDate": "2024-01-15"
+        },
+        {
+          "track": {
+            "trackName": "STARGAZING",
+            "artistName": "Travis Scott",
+            "albumName": "ASTROWORLD",
+            "trackUri": "spotify:track:0000773fcef715fe1fe5b0"
+          },
+          "addedDate": "2024-01-15"
+        }
+      ],
+      "numberOfFollowers": 0
+    }
+  ]
+}

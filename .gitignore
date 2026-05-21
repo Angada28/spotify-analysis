@@ -1,0 +1,24 @@
+# Personal Spotify data — excluded to keep listening history private
+data/my_spotify_data/
+data/raw/
+db/*.db
+
+# Generated outputs — reproducible, no need to track
+output/
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+*.egg-info/
+dist/
+build/
+.venv/
+venv/
+env/
+
+# IDE
+.vscode/
+.idea/
+*.swp
