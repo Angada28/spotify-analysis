@@ -1,5 +1,6 @@
 # Personal Spotify data — excluded to keep listening history private
-data/my_spotify_data/
+data/my_spotify_data/*
+!data/my_spotify_data/.gitkeep
 data/raw/
 db/*.db
 
