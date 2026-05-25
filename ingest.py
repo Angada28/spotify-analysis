@@ -66,7 +66,7 @@ def load_files(data_glob=None):
     skipped_dup = 0     # duplicate events in the source files
 
     for path in files:
-        entries = json.load(open(path))
+        entries = json.load(open(path, encoding="utf-8"))
         for e in entries:
             if e.get("master_metadata_track_name") is None:
                 skipped_null += 1
