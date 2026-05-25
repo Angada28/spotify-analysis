@@ -48,21 +48,13 @@ def load_queries(path):
 
 
 def date_filtered_queries(path, start_ts, end_ts):
-    """Load queries from path and prepend a date-filtered plays CTE to each."""
+    """Load queries from path and replace FROM plays with a date-filtered subquery."""
     raw = load_queries(path)
-    cte = (
-        f"WITH plays AS (\n"
-        f"    SELECT * FROM plays WHERE ts >= '{start_ts}' AND ts < '{end_ts}'\n"
-        f")"
-    )
-    result = {}
-    for name, sql in raw.items():
-        stripped = sql.lstrip()
-        if stripped.upper().startswith("WITH "):
-            result[name] = cte + ",\n" + stripped[len("WITH "):].lstrip()
-        else:
-            result[name] = cte + "\n" + stripped
-    return result
+    subq = f"(SELECT * FROM plays WHERE ts >= '{start_ts}' AND ts < '{end_ts}')"
+    return {
+        name: re.sub(r'\bFROM\s+plays\b', f'FROM {subq}', sql, flags=re.IGNORECASE)
+        for name, sql in raw.items()
+    }
 
 
 # --- Sidebar ---
