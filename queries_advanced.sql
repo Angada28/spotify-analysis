@@ -37,7 +37,7 @@ GROUP BY month
 ORDER BY month;
 
 
--- 3. Listening streaks — longest consecutive days with at least one play
+-- 3. Listening streaks - longest consecutive days with at least one play
 --    Subtracts a row_number from each date to group consecutive days into the same "island"
 WITH daily AS (
     SELECT DISTINCT date(ts) AS day
@@ -135,7 +135,7 @@ WHERE rnk = 1
 ORDER BY month;
 
 
--- 9. Repeat listening — tracks played 3+ times in a single day
+-- 9. Repeat listening - tracks played 3+ times in a single day
 --    Surfaces obsessive replays; the date() strips the time component for grouping
 SELECT
     date(ts)        AS day,

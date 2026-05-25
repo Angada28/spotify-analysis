@@ -319,7 +319,7 @@ with tab3:
     with col4:
         st.subheader("Listening Streaks (Top 10 Longest)")
         df = run_query(
-            q_adv["Listening streaks — longest consecutive days with at least one play"],
+            q_adv["Listening streaks - longest consecutive days with at least one play"],
             db_path,
         )
         st.dataframe(df, use_container_width=True, hide_index=True)
@@ -349,7 +349,7 @@ with tab3:
     with col8:
         st.subheader("Repeat Listening (3+ Plays in One Day)")
         df = run_query(
-            q_adv["Repeat listening — tracks played 3+ times in a single day"],
+            q_adv["Repeat listening - tracks played 3+ times in a single day"],
             db_path,
         )
         st.dataframe(df, use_container_width=True, hide_index=True)
