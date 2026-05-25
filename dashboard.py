@@ -47,6 +47,24 @@ def load_queries(path):
     return queries
 
 
+def date_filtered_queries(path, start_ts, end_ts):
+    """Load queries from path and prepend a date-filtered plays CTE to each."""
+    raw = load_queries(path)
+    cte = (
+        f"WITH plays AS (\n"
+        f"    SELECT * FROM plays WHERE ts >= '{start_ts}' AND ts < '{end_ts}'\n"
+        f")"
+    )
+    result = {}
+    for name, sql in raw.items():
+        stripped = sql.lstrip()
+        if stripped.upper().startswith("WITH "):
+            result[name] = cte + ",\n" + stripped[len("WITH "):].lstrip()
+        else:
+            result[name] = cte + "\n" + stripped
+    return result
+
+
 # --- Sidebar ---
 st.sidebar.header("Filters")
 db_path = SAMPLE_DB_PATH if os.environ.get("SPOTIFY_DATA_SOURCE") == "sample" else REAL_DB_PATH
@@ -197,7 +215,7 @@ with tab1:
 
 # ── TAB 2: Queries (powered by queries.sql, full dataset) ──────────────────
 with tab2:
-    q = load_queries("queries.sql")
+    q = date_filtered_queries("queries.sql", start_ts, end_ts)
 
     st.subheader("Overall Listening Summary")
     summary = run_query(q["Overall listening summary"], db_path)
@@ -286,7 +304,7 @@ with tab2:
 
 # ── TAB 3: Advanced (powered by queries_advanced.sql, full dataset) ────────
 with tab3:
-    q_adv = load_queries("queries_advanced.sql")
+    q_adv = date_filtered_queries("queries_advanced.sql", start_ts, end_ts)
 
     st.subheader("Cumulative Hours Listened Over Time")
     df = run_query(q_adv["Running cumulative hours listened over time"], db_path)
