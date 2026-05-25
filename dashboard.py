@@ -86,7 +86,7 @@ with tab1:
     fig_trend = px.line(monthly, x="month", y="plays",
                         labels={"month": "Month", "plays": "Plays"}, markers=True)
     fig_trend.update_layout(hovermode="x unified", margin=dict(t=20))
-    st.plotly_chart(fig_trend, use_container_width=True, key="tab1_trend")
+    st.plotly_chart(fig_trend, width='stretch', key="tab1_trend")
 
     col1, col2 = st.columns(2)
     with col1:
@@ -100,7 +100,7 @@ with tab1:
         fig = px.bar(artists[::-1].reset_index(drop=True), x="plays", y="artist_name",
                      orientation="h", labels={"plays": "Plays", "artist_name": ""})
         fig.update_layout(margin=dict(t=20))
-        st.plotly_chart(fig, use_container_width=True, key="tab1_top_artists")
+        st.plotly_chart(fig, width='stretch', key="tab1_top_artists")
 
     with col2:
         st.subheader("Top 10 Most-Skipped Tracks")
@@ -114,7 +114,7 @@ with tab1:
                      orientation="h", labels={"times_skipped": "Times skipped", "label": ""},
                      color_discrete_sequence=["tomato"])
         fig.update_layout(margin=dict(t=20))
-        st.plotly_chart(fig, use_container_width=True, key="tab1_top_skipped")
+        st.plotly_chart(fig, width='stretch', key="tab1_top_skipped")
 
     col3, col4 = st.columns(2)
     with col3:
@@ -135,7 +135,7 @@ with tab1:
             hovertemplate="Day: %{x}<br>Hour: %{y}<br>Plays: %{z}<extra></extra>",
         ))
         fig_heat.update_layout(yaxis=dict(autorange="reversed"), margin=dict(t=20), height=500)
-        st.plotly_chart(fig_heat, use_container_width=True, key="tab1_heatmap")
+        st.plotly_chart(fig_heat, width='stretch', key="tab1_heatmap")
 
     with col4:
         st.subheader("Listening by Hour of Day")
@@ -146,7 +146,7 @@ with tab1:
         )
         fig = px.bar(hourly, x="hour", y="plays", labels={"hour": "Hour (UTC)", "plays": "Plays"})
         fig.update_layout(xaxis=dict(dtick=1), margin=dict(t=20), height=500)
-        st.plotly_chart(fig, use_container_width=True, key="tab1_by_hour")
+        st.plotly_chart(fig, width='stretch', key="tab1_by_hour")
 
     col5, col6 = st.columns(2)
     with col5:
@@ -163,7 +163,7 @@ with tab1:
                      orientation="h", labels={"skip_rate_pct": "Skip rate (%)", "artist_name": ""},
                      color_discrete_sequence=["darkorange"])
         fig.update_layout(margin=dict(t=20))
-        st.plotly_chart(fig, use_container_width=True, key="tab1_skip_rate")
+        st.plotly_chart(fig, width='stretch', key="tab1_skip_rate")
 
     with col6:
         st.subheader("Listening Time by Platform")
@@ -185,7 +185,7 @@ with tab1:
                      y="platform_group", orientation="h",
                      labels={"hours_listened": "Hours listened", "platform_group": ""})
         fig.update_layout(margin=dict(t=20))
-        st.plotly_chart(fig, use_container_width=True, key="tab1_by_platform")
+        st.plotly_chart(fig, width='stretch', key="tab1_by_platform")
 
     st.subheader("Most-Played Album per Artist (top 15)")
     albums = run_query(
@@ -202,7 +202,7 @@ with tab1:
                  labels={"plays": "Plays", "label": ""},
                  color_discrete_sequence=["steelblue"])
     fig.update_layout(margin=dict(t=20), height=500)
-    st.plotly_chart(fig, use_container_width=True, key="tab1_top_albums")
+    st.plotly_chart(fig, width='stretch', key="tab1_top_albums")
 
 
 # ── TAB 2: Queries (powered by queries.sql, full dataset) ──────────────────
@@ -229,7 +229,7 @@ with tab2:
         fig = px.bar(df[::-1].reset_index(drop=True), x="plays", y="artist_name",
                      orientation="h", labels={"plays": "Plays", "artist_name": ""})
         fig.update_layout(margin=dict(t=20))
-        st.plotly_chart(fig, use_container_width=True, key="top_artists")
+        st.plotly_chart(fig, width='stretch', key="top_artists")
 
     with col2:
         st.subheader("Top 10 Most-Skipped Tracks")
@@ -239,7 +239,7 @@ with tab2:
                      orientation="h", labels={"times_skipped": "Times skipped", "label": ""},
                      color_discrete_sequence=["tomato"])
         fig.update_layout(margin=dict(t=20))
-        st.plotly_chart(fig, use_container_width=True, key="top_skipped")
+        st.plotly_chart(fig, width='stretch', key="top_skipped")
 
     col3, col4 = st.columns(2)
     with col3:
@@ -247,7 +247,7 @@ with tab2:
         df = run_query(q["Listening by hour of day"], db_path)
         fig = px.bar(df, x="hour", y="plays", labels={"hour": "Hour (UTC)", "plays": "Plays"})
         fig.update_layout(xaxis=dict(dtick=1), margin=dict(t=20))
-        st.plotly_chart(fig, use_container_width=True, key="by_hour")
+        st.plotly_chart(fig, width='stretch', key="by_hour")
 
     with col4:
         st.subheader("Skip Rate by Artist (min 20 plays)")
@@ -256,7 +256,7 @@ with tab2:
                      orientation="h", labels={"skip_rate_pct": "Skip rate (%)", "artist_name": ""},
                      color_discrete_sequence=["darkorange"])
         fig.update_layout(margin=dict(t=20))
-        st.plotly_chart(fig, use_container_width=True, key="skip_rate_artist")
+        st.plotly_chart(fig, width='stretch', key="skip_rate_artist")
 
     col5, col6 = st.columns(2)
     with col5:
@@ -265,7 +265,7 @@ with tab2:
         fig = px.bar(df[::-1].reset_index(drop=True), x="hours_listened", y="platform",
                      orientation="h", labels={"hours_listened": "Hours listened", "platform": ""})
         fig.update_layout(margin=dict(t=20))
-        st.plotly_chart(fig, use_container_width=True, key="by_platform")
+        st.plotly_chart(fig, width='stretch', key="by_platform")
 
     with col6:
         st.subheader("Most-Played Album per Artist")
@@ -275,7 +275,7 @@ with tab2:
                      orientation="h", labels={"plays": "Plays", "label": ""},
                      color_discrete_sequence=["steelblue"])
         fig.update_layout(margin=dict(t=20))
-        st.plotly_chart(fig, use_container_width=True, key="top_albums")
+        st.plotly_chart(fig, width='stretch', key="top_albums")
 
     st.divider()
 
@@ -283,7 +283,7 @@ with tab2:
     with col7:
         st.subheader("Top 10 Tracks by Play Count")
         df = run_query(q["Top 10 tracks by play count"], db_path)
-        st.dataframe(df, use_container_width=True, hide_index=True)
+        st.dataframe(df, width='stretch', hide_index=True)
 
     with col8:
         st.subheader("Average Completion Rate by Artist")
@@ -291,7 +291,7 @@ with tab2:
             q["Average completion rate by artist (how much of each track you actually hear)"],
             db_path,
         )
-        st.dataframe(df, use_container_width=True, hide_index=True)
+        st.dataframe(df, width='stretch', hide_index=True)
 
 
 # ── TAB 3: Advanced (powered by queries_advanced.sql, full dataset) ────────
@@ -304,7 +304,7 @@ with tab3:
                   labels={"month": "Month", "cumulative_hours": "Cumulative Hours"},
                   markers=False)
     fig.update_layout(hovermode="x unified", margin=dict(t=20))
-    st.plotly_chart(fig, use_container_width=True, key="cumulative_hours")
+    st.plotly_chart(fig, width='stretch', key="cumulative_hours")
 
     col1, col2 = st.columns(2)
     with col1:
@@ -313,18 +313,18 @@ with tab3:
         fig = px.bar(df, x="month", y="new_artists_discovered",
                      labels={"month": "Month", "new_artists_discovered": "New Artists Discovered"})
         fig.update_layout(margin=dict(t=20))
-        st.plotly_chart(fig, use_container_width=True, key="new_artists")
+        st.plotly_chart(fig, width='stretch', key="new_artists")
 
     with col2:
         st.subheader("Year-over-Year Listening Growth")
         df = run_query(q_adv["Year-over-year listening growth"], db_path)
-        st.dataframe(df, use_container_width=True, hide_index=True)
+        st.dataframe(df, width='stretch', hide_index=True)
 
     col3, col4 = st.columns(2)
     with col3:
         st.subheader("Top 3 Artists per Year")
         df = run_query(q_adv["Top 3 artists per year"], db_path)
-        st.dataframe(df, use_container_width=True, hide_index=True)
+        st.dataframe(df, width='stretch', hide_index=True)
 
     with col4:
         st.subheader("Listening Streaks (Top 10 Longest)")
@@ -332,13 +332,13 @@ with tab3:
             q_adv["Listening streaks - longest consecutive days with at least one play"],
             db_path,
         )
-        st.dataframe(df, use_container_width=True, hide_index=True)
+        st.dataframe(df, width='stretch', hide_index=True)
 
     col5, col6 = st.columns(2)
     with col5:
         st.subheader("Artist Percentile Ranking")
         df = run_query(q_adv["Artist percentile ranking by play count"], db_path)
-        st.dataframe(df, use_container_width=True, hide_index=True)
+        st.dataframe(df, width='stretch', hide_index=True)
 
     with col6:
         st.subheader("Skip Rate by Time of Day & Shuffle Mode")
@@ -346,7 +346,7 @@ with tab3:
             q_adv["Skip rate correlation with shuffle mode and time of day"],
             db_path,
         )
-        st.dataframe(df, use_container_width=True, hide_index=True)
+        st.dataframe(df, width='stretch', hide_index=True)
 
     st.divider()
 
@@ -354,7 +354,7 @@ with tab3:
     with col7:
         st.subheader("Most-Played Track per Month")
         df = run_query(q_adv["Most-played track per month"], db_path)
-        st.dataframe(df, use_container_width=True, hide_index=True, height=400)
+        st.dataframe(df, width='stretch', hide_index=True, height=400)
 
     with col8:
         st.subheader("Repeat Listening (3+ Plays in One Day)")
@@ -362,4 +362,4 @@ with tab3:
             q_adv["Repeat listening - tracks played 3+ times in a single day"],
             db_path,
         )
-        st.dataframe(df, use_container_width=True, hide_index=True)
+        st.dataframe(df, width='stretch', hide_index=True)
