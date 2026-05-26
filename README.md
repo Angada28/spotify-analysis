@@ -13,40 +13,30 @@ A Python + SQLite pipeline that turns your Spotify streaming history into an int
 
 ## Quickstart
 
-### Option A — Use sample data (no Spotify account needed)
-
 ```bash
 pip install -r requirements.txt
-python scripts/generate_sample_data.py   # creates data/StreamingHistory_music_0.json
-python main.py ingest --sample           # loads it into db/spotify-sample.db
-streamlit run dashboard.py               # open http://localhost:8501
+python run.py   # prompts: real data or sample data, auto-ingests, launches dashboard
 ```
 
-Or use the interactive launcher, which handles ingest automatically:
+That's it. `run.py` handles everything — just open http://localhost:8501 when Streamlit starts.
 
-```bash
-python run.py   # prompts: real data or sample data, then launches dashboard
-```
+### Option A — Sample data (no Spotify account needed)
 
-### Option B — Use your real Spotify data
+When `run.py` prompts you, choose **sample**. It will generate the data and ingest it automatically.
+
+### Option B — Your real Spotify data
 
 1. Request your data: Spotify → Account → Privacy settings → Download your data (select "Extended streaming history")
 2. Unzip and place the `Streaming_History_Audio_*.json` files in `data/my_spotify_data/`
-3. Run the pipeline:
+3. Run `python run.py` and choose **real** when prompted.
+
+### Manual / advanced commands
 
 ```bash
-pip install -r requirements.txt
-python main.py ingest      # loads JSON into db/spotify-info.db (~76k rows for 6 years)
-streamlit run dashboard.py
-```
-
-## Pipeline commands
-
-```bash
-python main.py                   # ingest real data
 python main.py ingest            # load real JSON → db/spotify-info.db
 python main.py ingest --sample   # load sample JSON → db/spotify-sample.db
 python main.py quality           # run data quality report
+streamlit run dashboard.py       # launch dashboard directly
 ```
 
 ## Tests
